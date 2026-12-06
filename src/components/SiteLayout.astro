@@ -1,0 +1,65 @@
+---
+import { urlFor } from "../lib/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const repository = import.meta.env.PUBLIC_GITHUB_REPOSITORY;
+const submissionUrl = repository
+  ? `https://github.com/${repository}/issues/new?template=submit-server.yml`
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11131a" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={urlFor("favicon.svg")} />
+    <link rel="preconnect" href="https://fluxerusercontent.com" />
+    <title>{title} · Fluxer Commons</title>
+  </head>
+  <body>
+    <div class="site-frame">
+      <header class="site-header">
+        <a class="wordmark" href={urlFor("")} aria-label="Fluxer Commons home">
+          <span class="wordmark-mark" aria-hidden="true">F</span>
+          <span>Fluxer <b>Commons</b></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href={urlFor("servers/")}>Directory</a>
+          {
+            submissionUrl && (
+              <a class="nav-submit" href={submissionUrl} target="_blank" rel="noreferrer">
+                Add a server <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <a class="footer-wordmark" href={urlFor("")}>Fluxer Commons</a>
+        <p>An independent directory, maintained in the open.</p>
+        <div class="footer-links">
+          <a href={urlFor("servers/")}>Browse communities</a>
+          {
+            repository && (
+              <a href={`https://github.com/${repository}`} target="_blank" rel="noreferrer">
+                Repository ↗
+              </a>
+            )
+          }
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

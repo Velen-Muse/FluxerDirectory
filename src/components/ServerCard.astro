@@ -1,0 +1,59 @@
+---
+import type { ServerRecord } from "../types";
+import { urlFor } from "../lib/site";
+
+interface Props {
+  server: ServerRecord;
+  compact?: boolean;
+}
+
+const { server, compact = false } = Astro.props;
+const searchText = [
+  server.name,
+  server.description,
+  server.category,
+  ...server.tags,
+  server.language,
+  server.region,
+].join(" ");
+---
+
+<article
+  class:list={["server-card", { "server-card-compact": compact }]}
+  data-server-card
+  data-name={server.name}
+  data-category={server.category}
+  data-language={server.language}
+  data-region={server.region}
+  data-tags={server.tags.join(" ")}
+  data-search={searchText}
+  data-submitted={server.submittedAt}
+  data-updated={server.updatedAt}
+>
+  <div class="card-topline">
+    <a class="server-identity" href={urlFor(`servers/${server.id}/`)}>
+      <span class="server-icon">
+        {
+          server.iconUrl
+            ? <img src={server.iconUrl} alt="" loading="lazy" decoding="async" />
+            : <span aria-hidden="true">{server.name.slice(0, 1).toUpperCase()}</span>
+        }
+      </span>
+      <span class="server-heading">
+        <span class="server-name">{server.name}</span>
+        <span class="server-category">{server.category}</span>
+      </span>
+    </a>
+    {server.featured && <span class="featured-label">Featured</span>}
+  </div>
+  <p class="server-description">{server.description}</p>
+  <div class="tag-row" aria-label="Server tags">
+    {server.tags.slice(0, compact ? 2 : 4).map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+  <div class="card-bottomline">
+    <span class="server-locale">{server.language} <span aria-hidden="true">·</span> {server.region}</span>
+    <a class="card-link" href={urlFor(`servers/${server.id}/`)} aria-label={`View ${server.name}`}>
+      View community <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

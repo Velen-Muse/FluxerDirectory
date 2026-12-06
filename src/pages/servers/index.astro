@@ -1,0 +1,108 @@
+---
+import SiteLayout from "../../components/SiteLayout.astro";
+import ServerCard from "../../components/ServerCard.astro";
+import { serverCategories, servers } from "../../lib/server-data";
+import { urlFor } from "../../lib/site";
+
+const values = (field: "language" | "region") =>
+  [...new Set(servers.map((server) => server[field]))].sort((a, b) => a.localeCompare(b));
+---
+
+<SiteLayout
+  title="Community directory"
+  description="Search and filter the community-maintained directory of Fluxer servers."
+>
+  <section class="page-intro directory-intro">
+    <p class="eyebrow">The directory</p>
+    <h1>Find your people.</h1>
+    <p>Independent communities, all in one place. Search by name, interest, or a detail you remember.</p>
+  </section>
+
+  <section class="directory-shell" data-directory>
+    <form class="filter-panel" role="search">
+      <div class="directory-search">
+        <label for="directory-search">Search the directory</label>
+        <div class="input-wrap">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="directory-search" type="search" name="q" placeholder="Name, description, tag…" autocomplete="off" />
+          <button class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <label class="filter-field">
+          <span>Category</span>
+          <select name="category" data-filter="category">
+            <option value="">All categories</option>
+            {serverCategories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Language</span>
+          <select name="language" data-filter="language">
+            <option value="">All languages</option>
+            {values("language").map((language) => <option value={language}>{language}</option>)}
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Region</span>
+          <select name="region" data-filter="region">
+            <option value="">All regions</option>
+            {values("region").map((region) => <option value={region}>{region}</option>)}
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Sort by</span>
+          <select name="sort" data-sort>
+            <option value="newest">Recently added</option>
+            <option value="updated">Recently updated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="filter-footer">
+        <label class="tag-search">
+          <span>Filter by tag</span>
+          <input type="search" name="tag" data-filter="tag" placeholder="e.g. art, study, gaming" autocomplete="off" />
+        </label>
+        <button class="reset-button" type="reset">Clear filters</button>
+      </div>
+    </form>
+
+    <div class="results-heading">
+      <p><strong data-result-count>{servers.length}</strong> <span>communities</span></p>
+      <span class="results-note">Every listing is community submitted and reviewed.</span>
+    </div>
+    <div class="server-grid directory-results" data-results aria-live="polite">
+      {servers.map((server) => <ServerCard server={server} />)}
+    </div>
+    <div class="no-results" data-no-results hidden>
+      <span class="empty-mark" aria-hidden="true">✳</span>
+      <h2 data-empty-title>No communities found</h2>
+      <p data-empty-description>Try a different search or clear some filters.</p>
+    </div>
+    <nav class="pagination" data-pagination aria-label="Directory pages" hidden>
+      <button type="button" data-page-prev aria-label="Previous page">← Previous</button>
+      <span data-page-status></span>
+      <button type="button" data-page-next aria-label="Next page">Next →</button>
+    </nav>
+  </section>
+
+  <p class="directory-submit-note">
+    Missing a community?
+    {
+      import.meta.env.PUBLIC_GITHUB_REPOSITORY ? (
+        <a href={`https://github.com/${import.meta.env.PUBLIC_GITHUB_REPOSITORY}/issues/new?template=submit-server.yml`} target="_blank" rel="noreferrer">
+          Suggest a listing <span aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <a href={urlFor("") + "#contribute"}>Learn how to contribute <span aria-hidden="true">↗</span></a>
+      )
+    }
+  </p>
+</SiteLayout>
+
+<script>
+  import { initializeDirectory } from "../../scripts/directory";
+
+  initializeDirectory();
+</script>

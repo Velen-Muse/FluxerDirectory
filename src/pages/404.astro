@@ -1,0 +1,16 @@
+---
+import SiteLayout from "../components/SiteLayout.astro";
+import { urlFor } from "../lib/site";
+---
+
+<SiteLayout
+  title="Page not found"
+  description="This page isn't in the Fluxer Commons directory."
+>
+  <section class="not-found">
+    <p class="eyebrow">404 · Off the map</p>
+    <h1>This page wandered off.</h1>
+    <p>The address may have changed, or this community is no longer listed.</p>
+    <a class="button button-primary" href={urlFor("servers/")}>Back to the directory <span aria-hidden="true">→</span></a>
+  </section>
+</SiteLayout>

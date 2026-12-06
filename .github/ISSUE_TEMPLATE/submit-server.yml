@@ -1,0 +1,101 @@
+name: Submit a server
+description: Suggest a Fluxer community for the directory.
+title: "[Server submission] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share a community you represent or have permission to submit. Submissions are reviewed before they are added. To contribute the metadata yourself, open a pull request with a JSON file in `data/servers/`.
+  - type: input
+    id: server_name
+    attributes:
+      label: Server name
+      placeholder: The community's public name
+    validations:
+      required: true
+  - type: input
+    id: server_id
+    attributes:
+      label: Server ID
+      description: A unique lowercase slug. Use letters and numbers separated by hyphens.
+      placeholder: community-name
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A short, accurate description of the community.
+      placeholder: What can people expect to find here?
+    validations:
+      required: true
+  - type: input
+    id: invite_url
+    attributes:
+      label: Fluxer invite URL
+      description: Use a current HTTPS invite link hosted on fluxer.gg or fluxer.com.
+      placeholder: Paste the community's Fluxer invite URL
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Community
+        - Gaming
+        - Technology
+        - Music
+        - Art & Creativity
+        - Education
+        - Entertainment
+        - Support
+        - Roleplay
+        - Social
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated, up to 12 short topics or interests.
+      placeholder: art, study, friends
+    validations:
+      required: false
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: English
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region
+      description: For example, a country, region, or Global.
+      placeholder: Global
+    validations:
+      required: true
+  - type: input
+    id: icon_url
+    attributes:
+      label: Icon URL (optional)
+      description: An HTTPS URL to an icon image.
+    validations:
+      required: false
+  - type: input
+    id: banner_url
+    attributes:
+      label: Banner URL (optional)
+      description: An HTTPS URL to a banner image.
+    validations:
+      required: false
+  - type: input
+    id: website
+    attributes:
+      label: Website (optional)
+      description: An HTTPS URL for the community website.
+    validations:
+      required: false

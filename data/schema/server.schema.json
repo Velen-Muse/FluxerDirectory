@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fluxer Commons server listing",
+  "description": "Metadata for one community server in the Fluxer Commons directory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "inviteUrl",
+    "category",
+    "tags",
+    "language",
+    "region",
+    "submittedAt",
+    "updatedAt",
+    "featured"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "Stable lowercase slug and JSON filename, without the .json extension."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "iconUrl": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "bannerUrl": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "inviteUrl": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30
+      }
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "submittedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Maintainer-controlled; submissions should set this to false."
+    }
+  }
+}
